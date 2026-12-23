@@ -16,7 +16,7 @@ export default function Auth() {
     const { data, error } = signUp
       ? await supabase.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: location.origin + location.pathname } })
       : await supabase.auth.signInWithPassword({ email, password })
-    if (error) setNote({ error: true, text: messages[error.message] || 'No se pudo completar. Revisa los datos e inténtalo de nuevo.' })
+    if (error) setNote({ error: true, text: error.status === 429 ? 'Ya te enviamos un correo. Revisa tu bandeja y el spam, o espera un minuto.' : messages[error.message] || 'No se pudo completar. Revisa los datos e inténtalo de nuevo.' })
     else if (signUp && !data.session) setNote({ text: 'Revisa tu correo para confirmar la cuenta.' })
     setBusy(false)
   }
