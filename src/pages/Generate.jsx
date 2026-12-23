@@ -6,6 +6,8 @@ import Player from '../Player'
 import { Btn, Card, Note, Page } from '../ui'
 
 const STYLES = [['', 'Natural'], ['calm', 'Calmado'], ['content', 'Contento'], ['excited', 'Entusiasta'], ['confident', 'Seguro'], ['curious', 'Curioso'], ['affectionate', 'Cariñoso'], ['serene', 'Sereno'], ['sad', 'Triste'], ['angry', 'Enojado']]
+/* acentos a ofrecer cuando la voz no trae los suyos */
+const ACCENTS = { es: ['es-MX', 'es-ES'], en: ['en-US', 'en-GB'], pt: ['pt-BR', 'pt-PT'], fr: ['fr-FR', 'fr-CA'] }
 let last = null
 
 export default function Generate({ userId }) {
@@ -28,7 +30,7 @@ export default function Generate({ userId }) {
   const languages = [...new Set(all.map(v => v.language))].sort((a, b) => label(a).localeCompare(label(b)))
   const filtered = all.filter(v => v.language === f.language && (!f.gender || v.gender === f.gender))
   const voice = filtered.find(v => v.id === f.voice) ?? filtered[0]
-  const locales = voice?.locales ?? []
+  const locales = voice?.locales?.length ? voice.locales : ACCENTS[f.language] ?? []
   const locale = locales.includes(f.locale) ? f.locale : ''
 
   async function run() {

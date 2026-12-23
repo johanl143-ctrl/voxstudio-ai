@@ -30,7 +30,8 @@ export async function voice(key: string, id: string) {
 }
 
 export async function preview(key: string, url: string) {
-  if (!url.startsWith(`${API}/`)) throw new ProviderError(502, 'dirección de muestra no válida')
+  const u = new URL(url)
+  if (u.protocol !== 'https:' || !u.hostname.endsWith('.cartesia.ai')) throw new ProviderError(502, `dirección de muestra no válida: ${u.hostname}`)
   const r = await fetch(url, { headers: headers(key) })
   if (!r.ok) throw new ProviderError(r.status, await r.text())
   return await r.arrayBuffer()
