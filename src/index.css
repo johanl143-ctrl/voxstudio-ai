@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme {
+  --color-bg:#0F1115; --color-panel:#15181E; --color-card:#1A1E26; --color-line:#2A303B;
+  --color-txt:#EEF0F4; --color-mut:#9AA2B1; --color-v:#7C5CFF; --color-c:#5CE1E6;
+  --font-sans:Inter,sans-serif;
+}
+body{background:var(--color-bg);color:var(--color-txt)}
+button{cursor:pointer} button:disabled{opacity:.5;cursor:default}
