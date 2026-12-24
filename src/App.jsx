@@ -10,6 +10,7 @@ import Clone from './pages/Clone'
 import Library from './pages/Library'
 import Editor from './pages/Editor'
 import Modifier from './pages/Modifier'
+import Improve from './pages/Improve'
 import { Icon, Logo } from './ui'
 
 const NAV = [['inicio', 'home', 'Inicio'], ['generar', 'gen', 'Generar voz'], ['clonar', 'clone', 'Clonar voz'], ['grabar', 'mic', 'Grabar audio'], ['editor', 'edit', 'Editor de audio'], ['modificador', 'mod', 'Modificador de voz'], ['biblioteca', 'lib', 'Biblioteca de voces'], ['proyectos', 'proj', 'Mis proyectos'], ['config', 'cfg', 'Configuración']]
@@ -26,8 +27,7 @@ export default function App() {
   }, [])
   if (session === undefined) return null
   if (!session) return <Auth />
-  const item = NAV.find(n => '#' + n[0] === hash) || NAV[0]
-  const [id] = item
+  const id = hash === '#mejorar' ? 'mejorar' : (NAV.find(n => '#' + n[0] === hash) || NAV[0])[0]
   const props = { userId: session.user.id, key: session.user.id }
   return (
     <div className="flex flex-col md:flex-row h-dvh">
@@ -40,6 +40,7 @@ export default function App() {
         {id === 'inicio' && <Home {...props} />}
         {id === 'generar' && <Generate {...props} />}
         {id === 'grabar' && <Record {...props} />}
+        {id === 'mejorar' && <Improve {...props} />}
         {id === 'clonar' && <Clone {...props} />}
         {id === 'biblioteca' && <Library {...props} />}
         {id === 'proyectos' && <Projects {...props} />}

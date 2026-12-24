@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { audioBlob, save } from './data'
 import { IconBtn, Delete } from './ui'
 import Player, { time } from './Player'
+import { sendTo } from './handoff'
 
 
 export default function AudioRow({ audio, onDelete, onError }) {
@@ -22,6 +23,7 @@ export default function AudioRow({ audio, onDelete, onError }) {
         <div className="text-sm font-semibold truncate">{audio.name}</div>
         <div className="text-xs text-mut">{new Date(audio.created_at).toLocaleDateString('es')}{audio.duration_seconds ? ` · ${time(audio.duration_seconds)}` : ''}</div>
       </div>
+      <IconBtn icon="mod" label={`Editar y mejorar ${audio.name}`} onClick={() => sendTo('mejorar', audio)} />
       <IconBtn icon="down" label={`Descargar ${audio.name}`} onClick={download} />
       {onDelete && <Delete label={`Borrar ${audio.name}`} onConfirm={() => onDelete(audio)} />}
     </div>

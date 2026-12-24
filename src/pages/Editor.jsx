@@ -4,6 +4,7 @@ import { RATE, decode, toWav, stretch, concat, clarity, denoise, removeSilence }
 import { loadSession, saveSession } from '../audio/session'
 import { toMp3 } from '../voice'
 import Source from '../audio/Source'
+import { peek, clear } from '../handoff'
 import { time } from '../Player'
 import { Btn, Card, IconBtn, Note, Page } from '../ui'
 
@@ -43,7 +44,15 @@ export default function Editor({ userId }) {
   latest.current = tracks
 
   useEffect(() => {
-    loadSession(userId).catch(() => null).then(saved => { const t = saved ?? fresh(); setTracks(t); setTrackId(t[0].id) })
+    loadSession(userId).catch(() => null).then(async saved => {
+      const t = saved ?? fresh(), sent = peek('editor')
+      if (sent) {
+        clear()
+        try { const x = await decode(await db.audioBlob(sent.path)); t[0] = { ...t[0], clips: [...t[0].clips, clip(x, Math.max(0, ...t[0].clips.map(c => c.start + dur(c))))] }; dirty.current = true }
+        catch { fail('No se pudo abrir ese audio.') }
+      }
+      setTracks(t); setTrackId(t[0].id)
+    })
     return () => { stop(); if (dirty.current && latest.current) saveSession(userId, latest.current).catch(() => {}) }
   }, [])
   useEffect(() => {

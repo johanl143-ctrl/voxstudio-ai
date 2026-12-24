@@ -104,3 +104,13 @@ export async function denoise(x) {
   const fit = new Float32Array(x.length); fit.set(back.subarray(0, x.length))
   return fit
 }
+/* volumen parejo y potente, sin saturar */
+export async function level(x) {
+  const y = await render(x, [], 4)
+  let sum = 0, n = 0
+  for (const v of y) if (Math.abs(v) > 0.01) { sum += v * v; n++ }
+  if (!n) return y
+  const g = Math.min(0.17 / Math.sqrt(sum / n), 12)
+  return y.map(v => { const s = v * g, a = Math.abs(s); return a > 0.8 ? Math.sign(s) * (0.8 + 0.18 * Math.tanh((a - 0.8) / 0.18)) : s })
+}
+export const studio = async x => normalize(await render(x, [['lowshelf', 160, 5], ['highshelf', 7000, 2]], 2.5))
